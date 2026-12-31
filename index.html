@@ -11,7 +11,7 @@
 <meta property="og:title" content="중동115">
 <meta property="og:description" content="회원 명부">
 <title>중동115</title>
-<link rel="manifest" href="manifest.webmanifest?v=1.3">
+<link rel="manifest" href="manifest.webmanifest?v=1.4">
 <link rel="icon" type="image/png" href="lion2-192.png">
 <link rel="apple-touch-icon" href="lion2-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
@@ -38,7 +38,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .f input.bad{border:2px solid #a32018}
 ::placeholder{color:#64726c;opacity:1}
 
-#busy{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--mute);z-index:30}
+#busy{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--mute);z-index:60;transition:opacity .2s}
+#busy.out{opacity:0;pointer-events:none}
+#busy img{width:132px;height:132px}
+#busy p{position:absolute;left:0;right:0;top:calc(50% + 92px);text-align:center;font-size:15px}
+@media (prefers-reduced-motion:reduce){#busy{transition:none}}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:16px;z-index:40;width:max-content;max-width:90%;text-align:center}
 
 /* 로그인 */
@@ -142,7 +146,9 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .photo{display:flex;gap:16px;align-items:center}
 .photo .pic{width:88px;height:112px;border-radius:6px}
 .photo div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.photo small{font-size:14px;color:var(--mute)}
+#picTools{display:flex;gap:10px}
+.ibtn{width:48px;height:48px;padding:0;border:1px solid var(--g);border-radius:10px;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center}
+.ibtn.del{border-color:#a32018;color:#a32018}
 .ghost{height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--g);background:#fff;color:var(--g);font-size:16px;font-weight:600}
 .agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;word-break:keep-all}
 .agree input{width:24px;height:24px;flex-shrink:0;margin:0;accent-color:var(--g)}
@@ -178,7 +184,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 </style>
 </head>
 <body>
-<div id="busy" role="status">불러오는 중…</div>
+<div id="busy" role="status"><img alt="중동115" src="data:image/png;base64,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"><p id="slow" hidden>불러오는 중…</p></div>
 <div id="toast" role="status" hidden></div>
 
 <div id="kakao" hidden>
@@ -254,7 +260,10 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
           <span class="pic" id="ePic"></span>
           <div>
             <button class="ghost" type="button" id="pick">사진 넣기</button>
-            <small>선택이에요. 나중에 넣어도 돼요.</small>
+            <span id="picTools" hidden>
+              <button class="ibtn" type="button" id="swap" aria-label="사진 바꾸기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7.5L9 4.5H15L16.500 7H19.500A1.500 1.500 0 0 1 21 8.500V18A1.500 1.500 0 0 1 19.500 19.500H4.500A1.500 1.500 0 0 1 3 18Z"/><path d="M8.600 13.800A3.600 3.600 0 0 1 14.800 10.900M15.400 12.600A3.600 3.600 0 0 1 9.200 15.500M14.900 9V11.100H12.800M9.100 17.400V15.300H11.200"/></svg></button>
+              <button class="ibtn del" type="button" id="unpick" aria-label="사진 삭제"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 6.500H19.500M9 6.500V4H15V6.500M6.500 6.500L7.300 20H16.700L17.500 6.500M10 10.500V16M14 10.500V16"/></svg></button>
+            </span>
             <input id="file" type="file" accept="image/*" hidden>
           </div>
         </div>
@@ -295,7 +304,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 <script src="config.js"></script>
 <script>
 (function () {
-  var VERSION = 'V1.3'; // 파일을 바꿀 때마다 올린다
+  var VERSION = 'V1.4'; // 파일을 바꿀 때마다 올린다
   document.querySelectorAll('.ver').forEach(function (e) { e.textContent = VERSION; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { token: '', me: null, members: [], org: [], orgRows: [], roles: {}, onlyOrg: false, gi: '', q: '', sel: null, isNew: false, photo: null, photos: {} };
@@ -320,17 +329,54 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
         throw e;
       });
   }
-  function setToken(t) { S.token = t; store.set(t); }
+  function setToken(t) { S.token = t; store.set(t); if (!t) wipe(); }
+  // 마지막으로 받은 명부를 휴대폰에 두고 다음에 바로 보여준다. 로그아웃하거나 이용이 막히면 지운다
+  var LIST = 'jd115list';
+  function keep(text) {
+    try { localStorage.setItem(LIST, text); }
+    catch (e) { // 자리가 모자라면 사진을 빼고 저장한다
+      try {
+        var d = JSON.parse(text);
+        d.members.forEach(function (m) { m.thumb = ''; }); d.me.thumb = '';
+        localStorage.removeItem(LIST); localStorage.setItem(LIST, JSON.stringify(d));
+      } catch (x) { }
+    }
+  }
+  function kept() { try { return JSON.parse(localStorage.getItem(LIST)); } catch (e) { return null; } }
+  function wipe() {
+    try { localStorage.removeItem(LIST); } catch (e) { }
+    seen = '';
+    S.me = null; S.members = []; S.org = []; S.photos = {}; S.sel = null; S.orgRows = []; S.roles = {}; S.onlyOrg = false;
+    S.gi = S.q = $('q').value = '';
+    $('app').classList.remove('show'); $('rows').innerHTML = $('detailPane').innerHTML = '';
+  }
   function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { $('toast').hidden = true; }, 2600); }
   function wait(btn, on, text) {
     if (on) { btn.dataset.t = btn.textContent; btn.textContent = text; } else if (btn.dataset.t) btn.textContent = btn.dataset.t;
     btn.disabled = on;
   }
 
+  // 사자 시작 화면: 적어도 0.5초 보여준다. 오래 걸릴 때만 글자를 띄운다
+  var splashAt, slowTimer, outTimer;
+  function splash() {
+    clearTimeout(outTimer); clearTimeout(slowTimer);
+    splashAt = Date.now();
+    $('slow').hidden = true; $('busy').className = ''; $('busy').hidden = false;
+    slowTimer = setTimeout(function () { $('slow').hidden = false; }, 2000);
+  }
+  function reveal() {
+    clearTimeout(outTimer);
+    outTimer = setTimeout(function () {
+      clearTimeout(slowTimer);
+      $('busy').className = 'out';
+      outTimer = setTimeout(function () { $('busy').hidden = true; }, 220);
+    }, Math.max(0, 500 - (Date.now() - splashAt)));
+  }
+  splash();
+
   // 화면 전환
   function show(view) {
     ['login', 'app', 'edit'].forEach(function (v) { $(v).hidden = v !== view; });
-    $('busy').hidden = true;
     window.scrollTo(0, 0);
   }
   // 휴대폰의 뒤로 가기 버튼으로 목록에 돌아오게 한다
@@ -351,21 +397,32 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     $('needMail').hidden = !!S.me.email;
   }
   function load() {
-    return call('load').then(function (d) { apply(d); draw(); show('app'); });
+    return call('load').then(function (d) { apply(d); keep(seen); draw(); show('app'); });
   }
-  // 다른 앱에 갔다가 돌아오면 조용히 새 명부를 불러온다. 보던 화면과 입력하던 내용은 그대로 둔다
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState !== 'visible' || !S.token || !S.me || Date.now() - loadedAt < 30000) return;
+  // 보던 화면과 입력하던 내용은 그대로 두고, 바뀐 것이 있을 때만 명부를 고친다
+  function refresh() {
     loadedAt = Date.now();
     var token = S.token;
-    call('load').then(function (d) {
+    return call('load').then(function (d) {
       if (S.token !== token || JSON.stringify(d) === seen) return;
       var at = $('rows').scrollTop;
-      apply(d);
+      S.members.forEach(function (o) { // 사진을 바꾼 회원은 큰 사진도 다시 받는다
+        var m = d.members.find(function (x) { return x.id === o.id; });
+        if (!m || m.thumb !== o.thumb) delete S.photos[o.id];
+      });
+      apply(d); keep(seen);
       if ($('app').hidden) return;
       if (S.sel && !S.members.some(function (m) { return m.id === S.sel; })) { S.sel = null; $('app').classList.remove('show'); }
       draw(); $('rows').scrollTop = at;
-    }).catch(function () { });
+    });
+  }
+  // 다른 앱에 갔다가 돌아오면 새 명부를 불러온다. 10분 넘게 지났으면 사자 화면도 보여준다
+  var leftAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') { leftAt = Date.now(); return; }
+    if (!S.token || !S.me) return;
+    if (leftAt && Date.now() - leftAt > 600000 && !$('app').hidden) { splash(); reveal(); }
+    if (Date.now() - loadedAt >= 30000) refresh().catch(function () { });
   });
 
   // 시트의 조직도에 적힌 이름과 회원을 맞춘다. 같은 사람이 여러 직책을 맡으면 한 줄로 모은다
@@ -581,8 +638,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     S.isNew = isNew; S.photo = null;
     var m = isNew ? {} : S.me;
     FIELDS.forEach(function (k) { $('e_' + k).value = m[k] || ''; $('e_' + k).classList.remove('bad'); });
-    $('ePic').innerHTML = pic(m);
-    $('pick').textContent = m.thumb ? '사진 바꾸기' : '사진 넣기';
+    showPic(m.thumb);
     $('editTitle').textContent = isNew ? '회원 등록' : '내 정보 입력';
     $('newOnly').hidden = !isNew; $('account').hidden = isNew;
     $('e_pw').value = ''; $('e_ok').checked = false; $('eErr').textContent = '';
@@ -592,7 +648,15 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   $('editBtn').onclick = function () { openEdit(false); };
   $('needMail').onclick = function () { openEdit(false); $('e_email').focus(); };
   $('cancel').onclick = function () { show(S.isNew ? 'login' : 'app'); if (!S.isNew) draw(); };
-  $('pick').onclick = function () { $('file').click(); };
+  function showPic(src) {
+    $('ePic').innerHTML = pic({ gi: S.isNew ? '' : S.me.gi, thumb: src });
+    $('pick').hidden = !!src; $('picTools').hidden = !src;
+  }
+  $('pick').onclick = $('swap').onclick = function () { $('file').click(); };
+  $('unpick').onclick = function () { // 저장을 눌러야 실제로 지워진다
+    S.photo = !S.isNew && S.me.thumb ? { remove: true } : null;
+    showPic(''); $('pick').focus();
+  };
   $('file').onchange = function () {
     var f = this.files[0];
     this.value = '';
@@ -611,8 +675,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
         return c.toDataURL('image/jpeg', q);
       };
       S.photo = { photo: cut(900, 900, 0.85), thumb: cut(162, 204, 0.72, true) };
-      $('ePic').innerHTML = pic({}, S.photo.thumb);
-      $('pick').textContent = '사진 바꾸기';
+      showPic(S.photo.thumb);
       URL.revokeObjectURL(url);
     };
     img.onerror = function () { URL.revokeObjectURL(url); $('eErr').textContent = '이 사진은 열 수 없어요. 다른 사진으로 해 주세요.'; };
@@ -633,7 +696,8 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
       if (d.password.length < 6) { $('eErr').textContent = '비밀번호는 6자리 이상으로 정해 주세요.'; $('e_pw').focus(); return; }
       if (!d.consent) { $('eErr').textContent = '개인정보 수집과 공유에 동의해 주세요.'; return; }
     }
-    if (S.photo) { d.photo = S.photo.photo; d.thumb = S.photo.thumb; }
+    if (S.photo && S.photo.remove) d.removePhoto = true;
+    else if (S.photo) { d.photo = S.photo.photo; d.thumb = S.photo.thumb; }
     $('eErr').textContent = '';
     wait(b, true, '저장하는 중…');
     call(isNew ? 'signup' : 'save', d).then(function (r) {
@@ -659,8 +723,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   };
   $('logout').onclick = function () {
     call('logout').catch(function () { });
-    setToken(''); S.me = null; S.members = []; S.org = []; S.photos = {}; S.sel = null; S.orgRows = []; S.roles = {}; S.onlyOrg = false; S.gi = S.q = $('q').value = '';
-    $('app').classList.remove('show'); $('rows').innerHTML = $('detailPane').innerHTML = '';
+    setToken('');
     show('login');
   };
 
@@ -678,8 +741,16 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   }
 
   S.token = store.get();
-  if (S.token) load().catch(function (x) { show('login'); if (x.code !== 'LOGIN') $('lErr').textContent = x.message; });
-  else show('login');
+  var last = S.token && kept();
+  if (last && last.me && last.members) {
+    try { apply(last); draw(); show('app'); } catch (e) { last = null; }
+  } else last = null;
+  if (last) {
+    reveal();
+    refresh().catch(function (x) { if (x.code !== 'LOGIN') toast('연결이 안 돼서 지난번 명부를 보여드려요.'); });
+  } else if (S.token) {
+    load().catch(function (x) { show('login'); if (x.code !== 'LOGIN') $('lErr').textContent = x.message; }).then(reveal);
+  } else { show('login'); reveal(); }
 })();
 </script>
 </body>

@@ -11,12 +11,12 @@
 <meta property="og:title" content="중동115">
 <meta property="og:description" content="회원 명부">
 <title>중동115</title>
-<link rel="manifest" href="manifest.webmanifest?v=1.4">
+<link rel="manifest" href="manifest.webmanifest?v=1.5">
 <link rel="icon" type="image/png" href="lion2-192.png">
 <link rel="apple-touch-icon" href="lion2-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
-:root{--g:#17493a;--soft:#e2efe9;--ink:#16211d;--mute:#4b5a54;--line:#e3e9e6;--edge:#8a9a93}
+:root{--g:#17493a;--soft:#e2efe9;--rim:#7fa394;--pale:#cfe3da;--ring:#6fb49b;--ink:#16211d;--mute:#4b5a54;--line:#e3e9e6;--edge:#8a9a93}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -24,7 +24,7 @@ body{font-family:'Pretendard',system-ui,sans-serif;color:var(--ink);background:#
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.6;cursor:default}
-:focus-visible{outline:3px solid #6fb49b;outline-offset:2px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 h1,h2,p,dl,dd{margin:0}
 .bar{background:var(--g);color:#fff}
 .main{background:var(--g);color:#fff;border:0;border-radius:10px;height:56px;width:100%;font-size:18px;font-weight:600}
@@ -71,7 +71,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .top h1{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;min-width:0;word-break:keep-all}
 .ver{font-size:12px;font-weight:400;letter-spacing:0;color:#fff;white-space:nowrap}
 .tools{display:flex;gap:8px;position:relative}
-.tool{height:44px;min-width:44px;padding:0;border:1px solid #7fa394;border-radius:8px;background:transparent;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.tool{height:44px;min-width:44px;padding:0;border:1px solid var(--rim);border-radius:8px;background:transparent;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
 .lion{width:32px;height:32px;background:currentColor;-webkit-mask:url(lion-mark.png) center/contain no-repeat;mask:url(lion-mark.png) center/contain no-repeat}
 .ver{font-size:14.4px;line-height:1}
 .top h1{display:flex;align-items:flex-end;gap:15px}
@@ -96,7 +96,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .role{font-size:16px;line-height:24px;font-weight:600;background:var(--g);color:#fff!important;border-radius:6px;padding:1px 9px;white-space:nowrap}
 .search{display:flex;align-items:center;gap:10px;height:52px;background:#fff;border-radius:10px;padding:0 6px 0 14px;color:var(--ink)}
 .search input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;font-size:17px}
-.search:focus-within{box-shadow:0 0 0 3px #6fb49b}
+.search:focus-within{box-shadow:0 0 0 3px var(--ring)}
 .search button{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 #needMail{border:0;background:#fdf0cf;color:#5c4200;min-height:48px;padding:10px 20px;font-size:15px;text-align:left;flex-shrink:0;word-break:keep-all}
 #needMail b{text-decoration:underline}
@@ -105,6 +105,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .row>button,.row>.off{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 0}
 .pic{flex-shrink:0;border-radius:4px;overflow:hidden;background:#a9bfb6;display:block}
+.pic .no{display:block;width:100%;height:100%;background:#b4b8b7 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAADkCAYAAADzc0pBAAALRElEQVR42u3dffTfYx3H8efv24atTWduSsTYNLWZ7BAOK4zRGXJvJcnNyc2ZxHIX4kyLHTcrWU4rq+GEolOKbobazmhumjDMsHHE0TiHsPrZsPXH9Z129/O7+X5ur+v5+KeOU+z7/rxfrutzfT6f62prb29HpbkEOA/o/QH/m8XAi8CDwN+Bhc3/7oWroTYDV5prgNN6+P99qxm+GcBM4H7LaeDUsd2B+zL8+70MXAtMtLQGTmubDYzM6e99XzN8N1lmA6dgOdCW8z9jCXAz8DOnnNXRsASFO66AsAH0A74OzAEeB85q/jUZuKTsW8I/cxhwRfNez/s8p5TJ6AP8E9i4An+W6cDxXhJHuJgNr0jYVk5tVzjiGbiYnVrBP9MFqwTPezynlNHYHphX8T/j68Blzfs9GbhaewXYtCZ/1sXAWGCWl80pZd18BHizRmED+BjhlbHZwHpeQgNXB0OAKcC/gf41/Q0jgaXApV5Op5RV1A84EDgKODSy3/YccDFwo5fZwFXBZMJS+4DIf+ddwH5ebqeUZbmSsKx+ZgJhAxjd/L37eukNXJGOISyGfCvR338XMN42cEpZxELCdGCwpQDgEeBwYJGlcITL0oaEb8xmG7bV7EjY9uEES2Hgspw+vgh82VJ0aJofvTqlzMIUYJxl6LL5wFDLYOB64jHCG/6i25sc7QU8bCmcUnbFtsBThq3H+gNzyW/fFgMXkS2AB4DtLAVZbJY01jIYuI58AngG2MhSZOYW4IuWwXu4dXkbWN8y5GI/wsNyAyf6EJb9Hdny9VHgVaeUmmnYCrGwOW03cAmbBOxiGShq9fI2A0fSu2idaw4KtSsw1Xu4ND0PDDQDpRgGPOkIl47rDFup7nFKSVJb1p1oz5dqM+AGp5RpeBY/samKzxIOl3SEi9Qphq1yU3unlBE73R6vlM8AYwxcnL4AfNoer5wzDJwXVhS6E9hQA0d0W47vb29XevZh4CIywZ6utIkGLi5H29NU/YuNAwxcHDagXqfXpOpMA0c0XwSo+vbBN02i8C7wIfu5FrYDnnaEq6++hq1WxjulrLfD7eFaOdjA1Zuf4FC7rwgaBq6+BtnDtbObgTNwotCdrw0c9T1OSfUywMBR63PdVC9bGrj6arN/a2cTAyc5pTRwitJGBk6SgVOU3jFw9dTL3q2lJQZOKs4yAycZOAPXid72LnU9idbA1ZDfwTnCGTjJEc4Lp+poN3D1tMLedUpp4Irznr2LD74NnOQ9nFQVyw2c5K2AgRMumhg4CRdNDJzwcY6B8+LJwElOKQ1cD/zX/pWBK85bXmZcpTRwhVls/3oPZ+Ac4dSx/xg4A6fiLDVw9fW6/YurlAauMG/Yv45wBg4fC8gRDjcVldfMwNHCoRCfs39xldLA5e5C4HlglP1bO2Ni/WFt7e3RbZC0NTAP6GffUve3TSYAlxq46hoCLLBXo/IkMMwpZfXsYNiiNJTwqtcgA1ctP7U3o/ZbIjh+LJbATQB2sSejNhw433u4angT6G9PJqHNEa5chxq2pOxr4Mr1HXswKSMNXLlG2INJ2cTAScV518CVZzP7Lzn/MnAWX8W5Gx8L4IYz8rFAIvdwr9qDyXgE3zQp3RT7MBm/9E2T8m2I+5akYkTdR7lGJK91PWcvRm++U8rq+KH9GL3p+AFqZfQDXgAG2Je4OukIRxG7PP3AnozWZW6xQCX3Mnka6G1/Rqc3NX+lK8Z3KZ/HRwQxOjiWsMW6a5dvnsRjLrAz7ktZaWPt02gcjxvBVt6vgN/bq7X3I8L+orgvZT3+RdIOrGffUtcTj4YArzjC1cNy4GT7ljpvU/8KbnVey+nlkfZvrTxExFsexh44cNXSN0qcUuJKl9bl1Nh/YCORl16/by9X3lTgx9EP3wlMKVd6AdjSvqaqZ3pvDrzmCBePQ+3ryjojhbClFri5hEM/VC2PpjCVTHFKufJfME8Bn7TPK2NvYGZKDZiS5cCx9nhlXJ9S2FIc4Va6DjjRfi9VO9A3tR+dauAAFgHb2PelGdy8BqR2T4PnjKlgt6YYttQDt4iwHK1ivZTyfXTqx1VdDcw2A4U6H3g71R+f8j3cStsRHhUof7cDh6RcAA9khAXAFZahEIekXgADF5wD3GcZcrWTJTBwq/o8sMwy5OJi4GHLYOBY4y2UwyxD5p4ALrEMBm5d7iTsFqXsjLMEBo5OPhXx+KtsTAZmWQZ8LNCJPUnspdocPAcMsgyOcF0xCx8VtGp7S+AIRw8OCBloGbptGPCkZXCE665RlqDbfmPYDBwtvODsKlv37tuOsgwGrhXXAvdahi75BhGd5WbgynMy7uDcmWmE55jCRZMsnAZcYxnS3KLcwJXjbmAfy2DYnFIWY4wlWMu3LYGBy8syYA/L8L6bgUmWwcDl6W/eywGwBDjbMhi4IpwOPItfAbxkKxi4onwz4d9+L3CDLWDgivQH4MZEp5J7e/nxsQAeaVyE4cDjXnZHuLL8mrRWaQ2bgStVSgdSrOflNnBlG2oJZOCKMzDBRyIycKXYMMHffJyX3cCV5aIEf/MIYFMvvYErw5GJ/u5zvfT4HK5gJxA+uvSTHDnCUcw5Zym7zRYwcEWZSTijOmWH44ZBTikLMBsYaRnetwMwzzI4wuXhL4ZtLY8BO1sGA5elXYB/4FvyHXkIH4gbOLI7AeYBYEdL8YGuxoUUA9eCUwmf3pxpKejOQsoK4GhLgYsmXbQbMAPobyla8hLhGOdFlsIRbk1bAxOAN4E5hi0TWwALgftxockRDugDHAQcCxxgK+TuZcKWen8GFhi4NGwAfAUYDRwIfNgclOIBwp4wM5ojoIGLzO6EXaYG2+uV8yph9+ZpBo7af7d1DJ4FUCePAvcAU4GnDVx19QKGANsAXwXG2ru1txj4OWEPzHnACwau/JB9qTmCjSasiilec4E/Ec6gm2PgKGypeX/CWW0j7MFktRMWW6YCtwNvG7js78fGEzYhldb0IOHVspsMHC298XEK8DX7Sd1wJzAduKOKI1/VArc14UH0sbiELzL5dvH65sjXbuD+byxwImHxQ8raW8AthFXPOSkH7oTm3LufPaGCPEJY3V6Q0svL4wmfcUwzbCrYjsBThHc7T4o5cH0IR9QuBa7yuqtkmxEeK7wGnNfszyimlI3mv0kmAht7nUV13+n8XvMWp7aBOwL4CTDA66maWEj42v+uugXuHmCU10819UdgTB0CN5ywdZpEBNtE7Nr8z8otmvQFbjVsIq5tIl4kw1OSshrh9iJ84Lml10jEuwnwYcAbZY9wRwB/NWyK3ChgPvCpMgM3sTmNlFLw8Wboti8jcJOBC7wGStA8ws4C9OSr6Z6YAoyz7krYDcB7dPMbvJ6McJcbNgmAXxB2lyavVcoLge9aZ2k16wPLsg7cIMJrL5JW9wRdXEhpdONLbMMmrdswwo5imQXuFmsqfaD9CQ/GWw7cJML7ZJI6H5i2aiVwmwPnWkepS3oD57QSuN9ZQ6lbxgF79iRwJwE7WT+p267qyWOBFdZN6rGdgIe7OsJdY72kltzR1RGuQXhHTBItfyc6q7MR7iLrJGXi8q6McM8A21orKRODgUUdjXCjDJtE1ruMdzilPMr6SJk6qKMpZS/gHesjkcd7ljPWHOEc3aR87LGuKeVY6yKR145fa00pfbNEyscSwkE2yxrWQspdP2CbVaeUZ1sTKVerBc5duKR8nbXqPZz3b1K+lgIbNPCbN4mCttKjQTjPTVL+9mrQyaYnkjKzc4MWj9+R1GXbNmjh6B1J3TKwQThWVVL+tmrQXD2RlLvBDaCvdZAKsX4DaLMOUjF8eVkycJKBk2TgpProBcwHNrIUUu76/g8lJGS63tjWlAAAAABJRU5ErkJggg==) center bottom/90% auto no-repeat}
 .pic img,.pic svg{width:100%;height:100%;display:block;object-fit:cover}
 .row .pic{width:54px;height:68px}
 .txt{min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -123,7 +124,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .who .pic{width:120px;height:152px;border-radius:6px}
 .who .role{background:#fff;color:var(--g)!important;font-size:18px;line-height:27px;margin-left:8px;display:inline-block}
 .who h2{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
-.who b{font-size:18px;font-weight:600;color:#cfe3da}
+.who b{font-size:18px;font-weight:600;color:var(--pale)}
 .who p{line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 .acts{display:flex;gap:8px;padding:20px 20px 8px}
 .acts a{flex:1;height:52px;border-radius:10px;background:var(--soft);color:var(--g);text-decoration:none;font-weight:600;display:flex;align-items:center;justify-content:center}
@@ -146,6 +147,24 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .photo{display:flex;gap:16px;align-items:center}
 .photo .pic{width:88px;height:112px;border-radius:6px}
 .photo div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#colorBox{position:relative;margin-left:auto}
+#colorBtn{display:flex;align-items:center;gap:8px;padding:0 12px;white-space:nowrap}
+#colorBtn i{width:18px;height:18px;border-radius:50%;background:var(--g)}
+#colorPop{position:absolute;top:56px;right:0;width:252px;padding:14px;background:#fff;border:1px solid #b9c6c0;border-radius:12px;box-shadow:0 8px 24px rgba(20,30,28,.22);z-index:8;gap:12px!important;align-items:stretch!important}
+#swatches{flex-direction:row!important;gap:6px!important}
+.sw{flex:1;border:0;background:none;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:14px}
+.sw i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9d1cd}
+.sw[aria-pressed=true]{font-weight:600}
+.sw[aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--ink)}
+#colorPop p{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+#slots{flex-direction:row!important;gap:6px!important}
+.slot{position:relative;flex:1!important;display:flex!important;flex-direction:row!important;justify-content:center;gap:0!important}
+.slot button{border:0;background:none;padding:4px 0}
+.slot i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px dashed #9aa5a0;font-style:normal;font-size:22px;line-height:1;color:var(--mute)}
+.slot.full i{border:3px solid #fff;box-shadow:0 0 0 1px #c9d1cd;color:transparent}
+.slot.on i{box-shadow:0 0 0 2.5px var(--ink)}
+.slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
+.slot.full:not(.on) input{pointer-events:none}
 #picTools{display:flex;gap:10px}
 .ibtn{width:48px;height:48px;padding:0;border:1px solid var(--g);border-radius:10px;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center}
 .ibtn.del{border-color:#a32018;color:#a32018}
@@ -236,7 +255,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
         </div>
       </div>
       <div class="search">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#17493a" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" style="stroke:var(--g)" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
         <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="회원 검색" placeholder="이름, 직장, 학교로 찾기">
         <button id="qx" type="button" aria-label="검색어 지우기" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="#4b5a54" stroke-width="2" stroke-linecap="round"><path d="M3 3L13 13M13 3L3 13"/></svg></button>
       </div>
@@ -265,6 +284,14 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
               <button class="ibtn del" type="button" id="unpick" aria-label="사진 삭제"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 6.500H19.500M9 6.500V4H15V6.500M6.500 6.500L7.300 20H16.700L17.500 6.500M10 10.500V16M14 10.500V16"/></svg></button>
             </span>
             <input id="file" type="file" accept="image/*" hidden>
+          </div>
+          <div id="colorBox">
+            <button class="ghost" type="button" id="colorBtn" aria-expanded="false"><i aria-hidden="true"></i>색상</button>
+            <div id="colorPop" hidden>
+              <div id="swatches"></div>
+              <p>내가 만든 색</p>
+              <div id="slots"></div>
+            </div>
           </div>
         </div>
         <div class="two">
@@ -304,7 +331,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 <script src="config.js"></script>
 <script>
 (function () {
-  var VERSION = 'V1.4'; // 파일을 바꿀 때마다 올린다
+  var VERSION = 'V1.5'; // 파일을 바꿀 때마다 올린다
   document.querySelectorAll('.ver').forEach(function (e) { e.textContent = VERSION; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { token: '', me: null, members: [], org: [], orgRows: [], roles: {}, onlyOrg: false, gi: '', q: '', sel: null, isNew: false, photo: null, photos: {} };
@@ -374,8 +401,60 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   }
   splash();
 
+  // 앱 색상: 이 휴대폰에 기억한다. 흰 글씨가 안 보일 만큼 밝은 색은 조금 어둡게 맞춘다
+  var COLOR = 'jd115color', COLORS = [['녹색', '#17493a'], ['검정', '#1f1f1f'], ['자주', '#963636'], ['청색', '#1c4480']];
+  function rgb(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function hex(a) { return '#' + a.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
+  function mix(a, b, k) { return hex(rgb(a).map(function (v, i) { return v * k + rgb(b)[i] * (1 - k); })); }
+  function contrast(c) { // 흰색과의 명암비
+    var l = rgb(c).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 1.05 / (0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] + 0.05);
+  }
+  function dark(c) { while (contrast(c) < 5.5) c = mix(c, '#000000', 0.94); return c; }
+  // 화면에 색을 입힌다(미리보기). 저장을 눌러야 saveColor 로 기억한다
+  function paint(c) {
+    var g = dark(c), st = document.documentElement.style;
+    S.color = c;
+    st.setProperty('--g', g); st.setProperty('--soft', mix(g, '#ffffff', 0.12)); st.setProperty('--rim', mix(g, '#ffffff', 0.55));
+    st.setProperty('--pale', mix(g, '#ffffff', 0.2)); st.setProperty('--ring', mix(g, '#ffffff', 0.6));
+    document.querySelector('meta[name=theme-color]').content = g;
+    document.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === c && S.slot < 0); });
+    document.querySelectorAll('.slot').forEach(function (d, i) {
+      var m = mine[i], on = i === S.slot;
+      d.className = 'slot' + (m ? ' full' : '') + (on ? ' on' : '');
+      d.querySelector('i').style.background = m ? dark(m) : '';
+      d.querySelector('button').setAttribute('aria-pressed', on); d.querySelector('button').tabIndex = m && !on ? 0 : -1;
+      d.querySelector('input').tabIndex = m && !on ? -1 : 0;
+    });
+  }
+  var isColor = function (c) { return /^#[0-9a-f]{6}$/i.test(c || ''); };
+  var saved = { c: COLORS[0][1], slot: -1 }, mine = ['', '', '', ''];
+  try {
+    var o = JSON.parse(localStorage.getItem(COLOR)) || {};
+    if (Array.isArray(o.mine)) mine = mine.map(function (x, i) { return isColor(o.mine[i]) ? o.mine[i] : ''; });
+    if (isColor(o.c)) saved = { c: o.c, slot: mine[o.slot] === o.c ? o.slot : -1 };
+  } catch (e) { }
+  function storeColor() { try { localStorage.setItem(COLOR, JSON.stringify({ c: saved.c, slot: saved.slot, mine: mine })); } catch (e) { } }
+  function saveColor() { saved = { c: S.color, slot: S.slot }; storeColor(); }
+  function resetColor() { S.slot = mine[saved.slot] === saved.c ? saved.slot : -1; paint(saved.c); }
+  $('swatches').innerHTML = COLORS.map(function (x) { return '<button class="sw" type="button" data-c="' + x[1] + '"><i style="background:' + x[1] + '"></i>' + x[0] + '</button>'; }).join('');
+  $('slots').innerHTML = mine.map(function (x, i) { return '<div class="slot"><button type="button" aria-label="내가 만든 색 ' + (i + 1) + '"><i aria-hidden="true">+</i></button><input type="color" aria-label="색 만들기 ' + (i + 1) + '"></div>'; }).join('');
+  document.querySelectorAll('.slot').forEach(function (d, i) {
+    var p = d.querySelector('input');
+    p.value = mine[i] || '#7a4b9a';
+    d.querySelector('button').onclick = function () { if (mine[i]) { S.slot = i; paint(mine[i]); } };
+    p.oninput = function () { mine[i] = this.value; S.slot = i; paint(this.value); };
+    p.onchange = function () { mine[i] = this.value; S.slot = i; paint(this.value); storeColor(); }; // 만든 색은 취소해도 남는다
+  });
+  resetColor();
+  function colorPop(on) { $('colorPop').hidden = !on; $('colorBtn').setAttribute('aria-expanded', on); }
+  $('colorBtn').onclick = function () { colorPop($('colorPop').hidden); };
+  $('swatches').onclick = function (e) { var b = e.target.closest('button'); if (b) { S.slot = -1; paint(b.dataset.c); } };
+  document.addEventListener('click', function (e) { if (!$('colorPop').hidden && e.target.isConnected && !$('colorBox').contains(e.target)) colorPop(false); });
+
   // 화면 전환
   function show(view) {
+    if (view !== 'edit') resetColor();
     ['login', 'app', 'edit'].forEach(function (v) { $(v).hidden = v !== view; });
     window.scrollTo(0, 0);
   }
@@ -456,12 +535,11 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     return null;
   }
 
-  var TINT = ['#a9bfb6', '#b3bccb', '#c7bda9', '#b9b3c4'];
   function pic(m, src) {
     src = src || m.thumb;
     var ok = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(src || '');
     return ok ? '<img alt="" src="' + src + '">'
-      : '<svg aria-hidden="true" viewBox="0 0 54 68" preserveAspectRatio="xMidYMid slice" style="background:' + TINT[(Number(m.gi) || 0) % 4] + '"><circle cx="27" cy="27" r="11" fill="#fff"/><path d="M6 68C6 50 15 43 27 43C39 43 48 50 48 68" fill="#fff"/></svg>';
+      : '<span class="no"></span>';
   }
   function tel(m) { return m.phone.replace(/[^\d+]/g, ''); }
 
@@ -487,7 +565,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
       var body = '<span class="pic">' + pic(m) + '</span><span class="txt"><span class="nm">' + esc(m.name) + (m.gi ? '<span>' + esc(m.gi) + '기</span>' : '') + badges(x.roles) + '</span><span class="sub">' + esc(m.job + ' ' + m.title) + '</span>' + (x.why ? '<span class="why">' + esc(x.why) + '</span>' : '') + '</span>';
       if (x.off) return '<div class="row"><div class="off">' + body + '</div></div>';
       return '<div class="row' + (on ? ' on' : '') + '"><button type="button" data-id="' + esc(m.id) + '">' + body + '</button>' +
-        '<a class="call" href="tel:' + esc(tel(m)) + '" aria-label="' + esc(m.name) + '에게 전화"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17493a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H9L11 8L8.5 10C9.5 12.5 11.5 14.5 14 15.5L16 13L21 15V19C21 20 20 21 19 21C10.5 20.5 3.5 13.5 3 5C3 4 4 3 5 3Z"/></svg></a></div>';
+        '<a class="call" href="tel:' + esc(tel(m)) + '" aria-label="' + esc(m.name) + '에게 전화"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke:var(--g)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H9L11 8L8.5 10C9.5 12.5 11.5 14.5 14 15.5L16 13L21 15V19C21 20 20 21 19 21C10.5 20.5 3.5 13.5 3 5C3 4 4 3 5 3Z"/></svg></a></div>';
     }).join('') || '<p class="none">' + (S.onlyOrg ? '아직 적힌 직책이 없어요.' : '찾는 회원이 없어요.<br>' + (S.gi ? '기수를 ‘전체’로 바꿔 보세요.' : '다른 말로 찾아 보세요.')) + '</p>';
     detail(list.length || S.onlyOrg ? S.members.find(function (m) { return m.id === S.sel; }) : null);
   }
@@ -643,6 +721,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     $('newOnly').hidden = !isNew; $('account').hidden = isNew;
     $('e_pw').value = ''; $('e_ok').checked = false; $('eErr').textContent = '';
     $('pwForm').hidden = true; $('pErr').textContent = '';
+    colorPop(false);
     show('edit'); remember('edit');
   }
   $('editBtn').onclick = function () { openEdit(false); };
@@ -701,6 +780,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     $('eErr').textContent = '';
     wait(b, true, '저장하는 중…');
     call(isNew ? 'signup' : 'save', d).then(function (r) {
+      saveColor();
       if (isNew) {
         setToken(r.token);
         return load().then(function () { toast('등록했어요. 환영합니다!'); });

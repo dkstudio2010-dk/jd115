@@ -39,12 +39,15 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 ::placeholder{color:#64726c;opacity:1}
 
 #busy{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--mute);z-index:30}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:16px;z-index:40;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:16px;z-index:40;width:max-content;max-width:90%;text-align:center}
 
 /* 로그인 */
 #login{min-height:100%;display:flex;flex-direction:column;align-items:center}
 #login .bar{width:100%;padding:56px 24px 32px;text-align:center}
 #login h1{font-size:36px;font-weight:700;letter-spacing:-.02em}
+#login h2{font-size:20px;font-weight:600}
+#fTo{font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+.link.sm{margin-top:-14px;font-weight:500;font-size:16px;color:var(--mute)}
 #login form{width:100%;max-width:420px;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
 
 /* 카톡 안에서 열렸을 때 */
@@ -65,34 +68,29 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .tools{display:flex;gap:8px;position:relative}
 .tool{height:44px;min-width:44px;padding:0;border:1px solid #7fa394;border-radius:8px;background:transparent;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
 #giBtn{padding:0 12px 0 14px}
-#giBtn.on{background:#fff;color:var(--g);border-color:#fff}
+#orgBtn.on,#giBtn.on{background:#fff;color:var(--g);border-color:#fff}
 #shade{position:fixed;inset:0;border:0;background:transparent;z-index:5}
 .pop{position:absolute;top:50px;right:0;background:#fff;color:var(--ink);border:1px solid #b9c6c0;border-radius:10px;box-shadow:0 8px 24px rgba(15,40,32,.22);z-index:6;overflow-y:auto;max-height:min(340px,60vh)}
 #giPop{width:184px;padding:6px}
 #giPop button{width:100%;height:46px;padding:0 12px;border:0;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:space-between}
 #giPop button[aria-pressed=true]{background:var(--soft);font-weight:600}
 #giPop small{font-size:14px;font-weight:400;color:var(--mute)}
-#orgPop{width:270px;padding:8px 18px}
-#orgPop dl{display:grid;grid-template-columns:minmax(64px,auto) 1fr;column-gap:14px}
-#orgPop dt,#orgPop dd{padding:12px 0;border-top:1px solid var(--line)}
-#orgPop dt{font-size:15px;color:var(--mute);line-height:27px}
-#orgPop dd{font-size:18px;font-weight:600}
-#orgPop dt:first-of-type,#orgPop dd:first-of-type{border-top:0}
-#orgPop dd span{font-size:15px;color:var(--g)}
-#orgPop p{padding:12px 0;font-size:16px;color:var(--mute)}
+.role{font-size:16px;line-height:24px;font-weight:600;background:var(--g);color:#fff!important;border-radius:6px;padding:1px 9px;white-space:nowrap}
 .search{display:flex;align-items:center;gap:10px;height:52px;background:#fff;border-radius:10px;padding:0 6px 0 14px;color:var(--ink)}
 .search input{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;font-size:17px}
 .search:focus-within{box-shadow:0 0 0 3px #6fb49b}
 .search button{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#needMail{border:0;background:#fdf0cf;color:#5c4200;min-height:48px;padding:10px 20px;font-size:15px;text-align:left;flex-shrink:0;word-break:keep-all}
+#needMail b{text-decoration:underline}
 #count{padding:14px 20px 6px;font-size:14px;color:var(--mute);flex-shrink:0}
 #rows{flex:1;min-height:0;overflow-y:auto;padding:0 20px 24px;-webkit-overflow-scrolling:touch}
 .row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
-.row>button{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 0}
+.row>button,.row>.off{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 0}
 .pic{flex-shrink:0;border-radius:4px;overflow:hidden;background:#a9bfb6;display:block}
 .pic img,.pic svg{width:100%;height:100%;display:block;object-fit:cover}
 .row .pic{width:54px;height:68px}
 .txt{min-width:0;display:flex;flex-direction:column;gap:2px}
-.nm{display:flex;align-items:baseline;gap:8px;font-size:18px;font-weight:600}
+.nm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:18px;font-weight:600}
 .nm span{font-size:15px;color:var(--g);white-space:nowrap}
 .sub{font-size:15px;color:#35443e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .why{font-size:14px;color:var(--g);background:var(--soft);border-radius:4px;padding:1px 6px;align-self:flex-start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -105,6 +103,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .who{padding:8px 20px 28px;display:flex;flex-direction:column;gap:12px}
 .who>div{display:flex;gap:20px;align-items:flex-end}
 .who .pic{width:120px;height:152px;border-radius:6px}
+.who .role{background:#fff;color:var(--g)!important;font-size:18px;line-height:27px;margin-left:8px;display:inline-block}
 .who h2{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
 .who b{font-size:18px;font-weight:600;color:#cfe3da}
 .who p{line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
@@ -146,12 +145,13 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   #app.show #listPane{display:flex}
   .back{display:none}
   .row{border-bottom:0}
-  .row>button{border-radius:8px;padding:10px 12px}
+  .row>button,.row>.off{border-radius:8px;padding:10px 12px}
   .row.on{background:var(--soft);border-radius:8px}
   .row .call{display:none}
   #rows{padding:0 8px 16px}
   .who{background:#fff;color:var(--ink);padding:28px 28px 0}
   .who b{color:var(--g)}
+  .who .role{background:var(--g);color:#fff!important}
   .acts{padding:24px 28px 8px;max-width:560px}
   .info{padding:8px 28px 32px;max-width:640px}
   #edit .bar{padding:8px 28px}
@@ -185,6 +185,20 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     <p class="err" id="lErr" role="alert"></p>
     <button class="main">로그인</button>
     <button class="link" type="button" id="goSignup">처음이세요? 회원 등록</button>
+    <button class="link sm" type="button" id="goForgot">비밀번호를 잊으셨나요?</button>
+  </form>
+  <form id="forgotForm" hidden novalidate>
+    <h2>비밀번호 새로 정하기</h2>
+    <label class="f">연락처<input id="fPhone" type="tel" autocomplete="username" placeholder="010-0000-0000"></label>
+    <div id="fStep2" class="col" hidden>
+      <p id="fTo"></p>
+      <label class="f">인증번호<input id="fCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6자리 숫자"></label>
+      <label class="f">새 비밀번호<input id="fPw" type="password" autocomplete="new-password" maxlength="50"><small>6자리 이상</small></label>
+    </div>
+    <p class="err" id="fErr" role="alert"></p>
+    <button class="main" id="fBtn">이메일로 인증번호 받기</button>
+    <button class="link" type="button" id="fAgain" hidden>인증번호 다시 받기</button>
+    <button class="link" type="button" id="fBack">로그인으로 돌아가기</button>
   </form>
 </div>
 
@@ -194,11 +208,10 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
       <div class="top">
         <h1>중동 115</h1>
         <div class="tools">
-          <button class="tool" id="orgBtn" type="button" aria-label="조직도 보기" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="2.5" width="6" height="5" rx="1"/><rect x="1.5" y="14.5" width="5" height="5" rx="1"/><rect x="8.5" y="14.5" width="5" height="5" rx="1"/><rect x="15.5" y="14.5" width="5" height="5" rx="1"/><path d="M11 7.5V14.5M4 14.5V11H18V14.5"/></svg></button>
+          <button class="tool" id="orgBtn" type="button" aria-label="조직도 보기" aria-pressed="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="2.5" width="6" height="5" rx="1"/><rect x="1.5" y="14.5" width="5" height="5" rx="1"/><rect x="8.5" y="14.5" width="5" height="5" rx="1"/><rect x="15.5" y="14.5" width="5" height="5" rx="1"/><path d="M11 7.5V14.5M4 14.5V11H18V14.5"/></svg></button>
           <button class="tool" id="giBtn" type="button" aria-expanded="false"><span id="giLabel">기수</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5L7 9L11 5"/></svg></button>
           <button class="tool" id="editBtn" type="button" aria-label="내 정보 입력"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L4 13L13.5 3.5L16.5 6.5L7 16ZM11.5 5.5L14.5 8.5"/></svg></button>
           <button id="shade" type="button" tabindex="-1" aria-label="닫기" hidden></button>
-          <div class="pop" id="orgPop" hidden></div>
           <div class="pop" id="giPop" hidden></div>
         </div>
       </div>
@@ -208,6 +221,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
         <button id="qx" type="button" aria-label="검색어 지우기" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="#4b5a54" stroke-width="2" stroke-linecap="round"><path d="M3 3L13 13M13 3L3 13"/></svg></button>
       </div>
     </header>
+    <button id="needMail" type="button" hidden>비밀번호를 잊었을 때 필요한 <b>이메일</b>을 넣어 주세요</button>
     <p id="count" aria-live="polite"></p>
     <div id="rows"></div>
   </section>
@@ -223,7 +237,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
           <span class="pic" id="ePic"></span>
           <div>
             <button class="ghost" type="button" id="pick">사진 넣기</button>
-            <small>바로 찍거나 앨범에서 고르세요.</small>
+            <small>선택이에요. 나중에 넣어도 돼요.</small>
             <input id="file" type="file" accept="image/*" hidden>
           </div>
         </div>
@@ -236,7 +250,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
       </div>
       <div class="col">
         <label class="f">연락처<input id="e_phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20"></label>
-        <label class="f">이메일 (선택)<input id="e_email" type="email" autocomplete="email" maxlength="80"></label>
+        <label class="f">이메일<input id="e_email" type="email" autocomplete="email" maxlength="80" placeholder="비밀번호 초기화할 때 필요해요"></label>
         <label class="f">출신학교 (선택)<textarea id="e_edu" maxlength="500" placeholder="○○대학교 ○○학과"></textarea><small>한 줄이든 여러 줄이든, 적은 그대로 보여요.</small></label>
         <label class="f">정보 (선택)<textarea id="e_info" maxlength="1000" placeholder="하는 일, 취미, 알리고 싶은 내용&#10;인스타나 페이스북도 적을 수 있어요&#10;예: 인스타 @아이디"></textarea></label>
         <div class="col" id="newOnly">
@@ -265,7 +279,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var S = { token: '', me: null, members: [], org: [], gi: '', q: '', sel: null, isNew: false, photo: null, photos: {} };
+  var S = { token: '', me: null, members: [], org: [], orgRows: [], roles: {}, onlyOrg: false, gi: '', q: '', sel: null, isNew: false, photo: null, photos: {} };
   var KEY = 'jd115';
   var store = {
     get: function () { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } },
@@ -312,10 +326,26 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     return call('load').then(function (d) {
       S.me = d.me; S.org = d.org;
       S.members = d.members.sort(function (a, b) { return (a.gi - b.gi) || a.name.localeCompare(b.name, 'ko'); });
+      setRoles();
       if (S.gi && !S.members.some(function (m) { return m.gi === S.gi; })) S.gi = '';
+      $('needMail').hidden = !!S.me.email;
       draw(); show('app');
     });
   }
+
+  // 시트의 조직도에 적힌 이름과 회원을 맞춘다. 같은 사람이 여러 직책을 맡으면 한 줄로 모은다
+  function setRoles() {
+    S.roles = {}; S.orgRows = [];
+    var same = function (x) { return x.replace(/\s/g, ''); };
+    S.org.forEach(function (o) {
+      var f = S.members.filter(function (m) { return same(m.name) === same(o.name) && (!o.gi || m.gi === o.gi); });
+      if (f.length !== 1) { S.orgRows.push({ off: true, m: { name: o.name || '(비어 있음)', gi: o.gi, job: f.length ? '이름이 같은 회원이 있어요' : '아직 등록 전', title: '' }, roles: [o.role], why: '' }); return; }
+      var id = f[0].id;
+      if (S.roles[id]) S.roles[id].push(o.role);
+      else { S.roles[id] = [o.role]; S.orgRows.push({ m: f[0], roles: S.roles[id], why: '' }); }
+    });
+  }
+  function badges(r) { return (r || []).filter(Boolean).map(function (x) { return '<span class="role">' + esc(x) + '</span>'; }).join(''); }
 
   // 검색
   var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -328,7 +358,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     if (!t) return '';
     if (norm(m.name).indexOf(t) >= 0 || initials(norm(m.name)).indexOf(t) >= 0) return '';
     if (m.gi === t.replace(/기$/, '')) return '';
-    if (norm(m.job + m.title).indexOf(t) >= 0) return '';
+    if (norm(m.job + m.title).indexOf(t) >= 0 || norm((S.roles[m.id] || []).join()).indexOf(t) >= 0) return '';
     var lines = [m.phone, m.email].concat(m.edu.split('\n'), m.info.split('\n'));
     for (var i = 0; i < lines.length; i++) if (norm(lines[i]).indexOf(t) >= 0) return lines[i];
     return null;
@@ -345,20 +375,24 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 
   function draw() {
     var t = norm(S.q);
-    var list = S.members.filter(function (m) { return !S.gi || m.gi === S.gi; })
-      .map(function (m) { return { m: m, why: match(m, t) }; }).filter(function (x) { return x.why !== null; });
+    var list = S.onlyOrg ? S.orgRows : S.members.filter(function (m) { return !S.gi || m.gi === S.gi; })
+      .map(function (m) { return { m: m, why: match(m, t), roles: S.roles[m.id] }; }).filter(function (x) { return x.why !== null; });
     $('giLabel').textContent = S.gi ? S.gi + '기' : '기수';
     $('giBtn').className = 'tool' + (S.gi ? ' on' : '');
+    $('orgBtn').className = 'tool' + (S.onlyOrg ? ' on' : '');
+    $('orgBtn').setAttribute('aria-pressed', S.onlyOrg);
     $('qx').hidden = !S.q;
-    $('count').textContent = (S.gi ? S.gi + '기 ' : t ? '' : '전체 회원 ') + (t ? '검색 결과 ' : '') + list.length + '명' + (S.gi || t ? '' : ', 기수 순');
-    var cur = list.find(function (x) { return x.m.id === S.sel; }) || ($('app').classList.contains('show') ? null : list[0]);
+    $('count').textContent = S.onlyOrg ? '조직도 ' + list.length + '명' : (S.gi ? S.gi + '기 ' : t ? '' : '전체 회원 ') + (t ? '검색 결과 ' : '') + list.length + '명' + (S.gi || t ? '' : ', 기수 순');
+    var cur = list.find(function (x) { return x.m.id && x.m.id === S.sel; }) || ($('app').classList.contains('show') ? null : list.find(function (x) { return !x.off; }));
     if (cur) S.sel = cur.m.id;
     $('rows').innerHTML = list.map(function (x) {
-      var m = x.m, on = m.id === S.sel;
-      return '<div class="row' + (on ? ' on' : '') + '"><button type="button" data-id="' + esc(m.id) + '"><span class="pic">' + pic(m) + '</span><span class="txt"><span class="nm">' + esc(m.name) + '<span>' + esc(m.gi) + '기</span></span><span class="sub">' + esc(m.job + ' ' + m.title) + '</span>' + (x.why ? '<span class="why">' + esc(x.why) + '</span>' : '') + '</span></button>' +
+      var m = x.m, on = !x.off && m.id === S.sel;
+      var body = '<span class="pic">' + pic(m) + '</span><span class="txt"><span class="nm">' + esc(m.name) + (m.gi ? '<span>' + esc(m.gi) + '기</span>' : '') + badges(x.roles) + '</span><span class="sub">' + esc(m.job + ' ' + m.title) + '</span>' + (x.why ? '<span class="why">' + esc(x.why) + '</span>' : '') + '</span>';
+      if (x.off) return '<div class="row"><div class="off">' + body + '</div></div>';
+      return '<div class="row' + (on ? ' on' : '') + '"><button type="button" data-id="' + esc(m.id) + '">' + body + '</button>' +
         '<a class="call" href="tel:' + esc(tel(m)) + '" aria-label="' + esc(m.name) + '에게 전화"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17493a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H9L11 8L8.5 10C9.5 12.5 11.5 14.5 14 15.5L16 13L21 15V19C21 20 20 21 19 21C10.5 20.5 3.5 13.5 3 5C3 4 4 3 5 3Z"/></svg></a></div>';
-    }).join('') || '<p class="none">찾는 회원이 없어요.<br>' + (S.gi ? '기수를 ‘전체’로 바꿔 보세요.' : '다른 말로 찾아 보세요.') + '</p>';
-    detail(list.length ? S.members.find(function (m) { return m.id === S.sel; }) : null);
+    }).join('') || '<p class="none">' + (S.onlyOrg ? '아직 적힌 직책이 없어요.' : '찾는 회원이 없어요.<br>' + (S.gi ? '기수를 ‘전체’로 바꿔 보세요.' : '다른 말로 찾아 보세요.')) + '</p>';
+    detail(list.length || S.onlyOrg ? S.members.find(function (m) { return m.id === S.sel; }) : null);
   }
 
   // 정보 칸의 인터넷 주소와 인스타·페이스북 아이디를 누를 수 있게 한다
@@ -380,7 +414,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   function detail(m) {
     if (!m) { $('detailPane').innerHTML = ''; return; }
     var item = function (k, v) { return v ? '<dt>' + k + '</dt><dd>' + (k === '정보' ? links(v) : esc(v)) + '</dd>' : ''; };
-    $('detailPane').innerHTML = '<header class="bar who"><button class="back" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9L11 15"/></svg>회원 검색</button><div><span class="pic" id="big">' + pic(m, S.photos[m.id]) + '</span><div><b>' + esc(m.gi) + '기</b><h2>' + esc(m.name) + '</h2><p>' + esc(m.job + ' ' + m.title) + '</p></div></div></header>' +
+    $('detailPane').innerHTML = '<header class="bar who"><button class="back" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9L11 15"/></svg>회원 검색</button><div><span class="pic" id="big">' + pic(m, S.photos[m.id]) + '</span><div><b>' + esc(m.gi) + '기</b>' + badges(S.roles[m.id]) + '<h2>' + esc(m.name) + '</h2><p>' + esc(m.job + ' ' + m.title) + '</p></div></div></header>' +
       '<div class="acts"><a href="tel:' + esc(tel(m)) + '">전화</a><a href="sms:' + esc(tel(m)) + '">문자</a>' + (m.email ? '<a href="mailto:' + esc(encodeURIComponent(m.email).replace('%40', '@')) + '">이메일</a>' : '') + '</div>' +
       '<dl class="info">' + item('현직장', m.job) + item('직급', m.title) + item('연락처', m.phone) + item('이메일', m.email) + item('출신학교', m.edu) + item('정보', m.info) + '</dl>';
     if (m.hasPhoto && !(m.id in S.photos) && detailVisible()) {
@@ -410,16 +444,18 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     $('detailPane').scrollTop = 0;
   });
   $('detailPane').addEventListener('click', function (e) { if (e.target.closest('.back')) toList(); });
-  $('q').addEventListener('input', function () { S.q = this.value; draw(); });
+  $('q').addEventListener('input', function () { S.q = this.value; if (S.q) S.onlyOrg = false; draw(); });
   $('qx').onclick = function () { S.q = $('q').value = ''; draw(); $('q').focus(); };
   window.addEventListener('resize', function () { // 폴드를 펼치면 큰 사진도 불러온다
     if (!$('app').hidden && detailVisible()) detail(S.members.find(function (m) { return m.id === S.sel; }));
   });
 
   // 기수와 조직도 펼침
+  // 목록을 새로 고르면 맨 위부터 보여준다
+  function fresh() { S.sel = null; $('app').classList.remove('show'); draw(); $('rows').scrollTop = 0; }
   function closePop() {
-    $('giPop').hidden = $('orgPop').hidden = $('shade').hidden = true;
-    $('giBtn').setAttribute('aria-expanded', 'false'); $('orgBtn').setAttribute('aria-expanded', 'false');
+    $('giPop').hidden = $('shade').hidden = true;
+    $('giBtn').setAttribute('aria-expanded', 'false');
   }
   function openPop(p, b) { closePop(); $(p).hidden = $('shade').hidden = false; $(b).setAttribute('aria-expanded', 'true'); }
   $('shade').onclick = closePop;
@@ -435,13 +471,12 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   };
   $('giPop').addEventListener('click', function (e) {
     var b = e.target.closest('button');
-    if (b) { S.gi = b.dataset.g; closePop(); draw(); $('rows').scrollTop = 0; }
+    if (b) { S.gi = b.dataset.g; S.onlyOrg = false; closePop(); fresh(); }
   });
   $('orgBtn').onclick = function () {
-    $('orgPop').innerHTML = S.org.length ? '<dl>' + S.org.map(function (o) {
-      return '<dt>' + esc(o.role) + '</dt><dd>' + esc(o.name) + (o.gi ? ' <span>' + esc(o.gi) + '기</span>' : '') + '</dd>';
-    }).join('') + '</dl>' : '<p>아직 적힌 직책이 없어요.</p>';
-    openPop('orgPop', 'orgBtn');
+    S.onlyOrg = !S.onlyOrg;
+    S.gi = S.q = $('q').value = '';
+    fresh();
   };
 
   // 로그인
@@ -454,6 +489,40 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
       setToken(d.token); $('lPw').value = '';
       return load();
     }).catch(function (x) { $('lErr').textContent = x.message; }).then(function () { wait(b, false); });
+  };
+  // 비밀번호를 잊었을 때
+  function forgot(on, step2) {
+    $('forgotForm').hidden = !on; $('loginForm').hidden = on;
+    $('fStep2').hidden = $('fAgain').hidden = !step2; $('fPhone').readOnly = !!step2;
+    $('fBtn').textContent = step2 ? '비밀번호 바꾸고 들어가기' : '이메일로 인증번호 받기';
+    $('fErr').textContent = '';
+    if (!step2) $('fCode').value = $('fPw').value = '';
+  }
+  $('goForgot').onclick = function () { $('fPhone').value = $('lPhone').value; forgot(true); };
+  $('fBack').onclick = function () { forgot(false); };
+  function sendCode(b) {
+    $('fErr').textContent = '';
+    if (!$('fPhone').value.trim()) { $('fErr').textContent = '연락처를 적어 주세요.'; $('fPhone').focus(); return; }
+    wait(b, true, '보내는 중…');
+    call('resetCode', { phone: $('fPhone').value }).then(function (d) {
+      wait(b, false); forgot(true, true);
+      $('fTo').textContent = d.to + ' 로 인증번호를 보냈어요. 안 보이면 스팸함도 확인해 주세요. 10분 동안 쓸 수 있어요.';
+      $('fCode').focus();
+    }).catch(function (x) { wait(b, false); $('fErr').textContent = x.message; });
+  }
+  $('fAgain').onclick = function () { sendCode(this); };
+  $('forgotForm').onsubmit = function (e) {
+    e.preventDefault();
+    var b = $('fBtn');
+    if ($('fStep2').hidden) { sendCode(b); return; }
+    $('fErr').textContent = '';
+    if ($('fCode').value.replace(/\D/g, '').length !== 6) { $('fErr').textContent = '인증번호 6자리를 적어 주세요.'; $('fCode').focus(); return; }
+    if ($('fPw').value.length < 6) { $('fErr').textContent = '비밀번호는 6자리 이상으로 정해 주세요.'; $('fPw').focus(); return; }
+    wait(b, true, '바꾸는 중…');
+    call('resetPassword', { phone: $('fPhone').value, code: $('fCode').value, password: $('fPw').value }).then(function (d) {
+      setToken(d.token);
+      return load().then(function () { wait(b, false); forgot(false); toast('비밀번호를 바꿨어요.'); });
+    }).catch(function (x) { wait(b, false); $('fErr').textContent = x.message; });
   };
   $('goSignup').onclick = function () { openEdit(true); };
 
@@ -472,6 +541,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     show('edit'); remember('edit');
   }
   $('editBtn').onclick = function () { openEdit(false); };
+  $('needMail').onclick = function () { openEdit(false); $('e_email').focus(); };
   $('cancel').onclick = function () { show(S.isNew ? 'login' : 'app'); };
   $('pick').onclick = function () { $('file').click(); };
   $('file').onchange = function () {
@@ -503,7 +573,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
     e.preventDefault();
     var d = {}, miss = [], first = null, isNew = S.isNew, b = $('saveBtn');
     FIELDS.forEach(function (k) { d[k] = $('e_' + k).value; });
-    [['name', '이름'], ['gi', '기수'], ['job', '현직장'], ['title', '직급'], ['phone', '연락처']].forEach(function (f) {
+    [['name', '이름'], ['gi', '기수'], ['job', '현직장'], ['title', '직급'], ['phone', '연락처'], ['email', '이메일']].forEach(function (f) {
       var bad = !d[f[0]].trim();
       $('e_' + f[0]).classList.toggle('bad', bad);
       if (bad) { miss.push(f[1]); first = first || $('e_' + f[0]); }
@@ -540,7 +610,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   };
   $('logout').onclick = function () {
     call('logout').catch(function () { });
-    setToken(''); S.me = null; S.members = []; S.org = []; S.photos = {}; S.sel = null; S.gi = S.q = $('q').value = '';
+    setToken(''); S.me = null; S.members = []; S.org = []; S.photos = {}; S.sel = null; S.orgRows = []; S.roles = {}; S.onlyOrg = false; S.gi = S.q = $('q').value = '';
     $('app').classList.remove('show'); $('rows').innerHTML = $('detailPane').innerHTML = '';
     show('login');
   };

@@ -142,6 +142,20 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 .info dd a{display:inline-block;padding:4px 0;color:var(--g);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .info dd{white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
 
+/* 연락처 저장 창 */
+#book{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;overflow-y:auto;display:flex;align-items:flex-end;justify-content:center}
+#book>div{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:14px 20px 28px;display:flex;flex-direction:column;gap:12px;margin-top:auto}
+#book header{display:flex;align-items:center;justify-content:space-between}
+#book h2{font-size:20px;font-weight:600}
+#bookClose{width:44px;height:44px;margin-right:-10px;border:0;background:none;display:flex;align-items:center;justify-content:center}
+#book .ghost{width:100%}
+#book p{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px;word-break:keep-all}
+#book b{font-size:16px;font-weight:600}
+#book small{font-size:14px;color:var(--mute)}
+#bookTel{align-self:flex-start;font-size:24px;font-weight:600;color:var(--g);padding:6px 0}
+#bookQr{display:block;min-height:200px}
+#bookQr img{display:block;width:200px;height:200px;border:1px solid var(--line)}
+
 /* 입력 */
 #edit{min-height:100%;display:flex;flex-direction:column}
 #edit .bar{padding:8px 20px;display:flex;align-items:center;justify-content:space-between}
@@ -295,6 +309,16 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   <main class="pane" id="detailPane"></main>
 </div>
 
+<div id="book" hidden>
+  <div role="dialog" aria-labelledby="bookName">
+    <header><h2 id="bookName"></h2><button type="button" id="bookClose" aria-label="닫기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3L13 13M13 3L3 13"/></svg></button></header>
+    <button class="main" type="button" id="bookOpen">1. 연락처 카드로 바로 열기</button>
+    <button class="ghost" type="button" id="bookDown">2. 파일로 내려받아 열기</button>
+    <p><b>3. 번호를 길게 누르기</b><a id="bookTel"></a><small>메뉴에서 연락처에 추가를 누르세요. 번호만 저장돼요.</small></p>
+    <p><b>4. QR 그림을 길게 누르기</b><span id="bookQr"></span><small>메뉴에서 연락처에 추가를 누르세요. 다른 휴대폰 카메라로 비춰도 돼요.</small></p>
+  </div>
+</div>
+
 <div id="edit" hidden>
   <header class="bar"><h1 id="editTitle">내 정보 입력</h1><button type="button" id="cancel">취소</button></header>
   <form id="editForm" novalidate style="display:contents">
@@ -359,7 +383,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 <script src="config.js"></script>
 <script>
 (function () {
-  var VERSION = 'Masters Edition 1.7'; // 파일을 바꿀 때마다 올린다
+  var VERSION = 'Masters Edition 1.8'; // 파일을 바꿀 때마다 올린다
   document.querySelectorAll('.ver').forEach(function (e) { e.textContent = VERSION; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { token: '', me: null, members: [], org: [], orgRows: [], roles: {}, onlyOrg: false, gi: '', q: '', sel: null, isNew: false, photo: null, photos: {} };
@@ -665,28 +689,58 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   });
 
   // 연락처 파일(vCard)을 만들어 휴대폰에 넘긴다. 마지막 저장은 휴대폰의 연락처 화면에서 한다
-  function vcard(m) {
+  function vcard(m, small) {
     var v = function (x) { return String(x || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
     var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:;' + v(m.name) + ';;;', 'FN:' + v(m.name), 'ORG:' + v(m.job), 'TITLE:' + v(m.title), 'TEL;TYPE=CELL:' + tel(m)];
     if (m.email) lines.push('EMAIL;TYPE=INTERNET:' + v(m.email));
-    lines.push('NOTE:' + v('중동115 ' + m.gi + '기'));
+    if (!small) lines.push('NOTE:' + v('중동115 ' + m.gi + '기'));
     var p = /^data:image\/jpeg;base64,(.+)$/.exec(S.photos[m.id] || m.thumb || '');
-    if (p) lines.push(('PHOTO;ENCODING=b;TYPE=JPEG:' + p[1]).replace(/(.{74})(?=.)/g, '$1\r\n '));
+    if (p && !small) lines.push(('PHOTO;ENCODING=b;TYPE=JPEG:' + p[1]).replace(/(.{74})(?=.)/g, '$1\r\n '));
     return lines.concat('END:VCARD', '').join('\r\n');
   }
   function saveContact(m) {
-    var name = m.name + ' ' + m.gi + '기.vcf', blob = new Blob([vcard(m)], { type: 'text/vcard' }), file = null;
-    try { file = new File([blob], name, { type: 'text/vcard' }); } catch (e) { }
-    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file] }).catch(function () { });
-      return;
-    }
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    if (IPHONE) { bookSheet(m); return; }
+    openCard(m, true);
     toast('내려받은 연락처 파일을 눌러 저장하세요.');
   }
+  var IPHONE = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // down 이 참이면 파일로 내려받고, 아니면 휴대폰이 연락처 카드로 바로 열게 한다
+  function openCard(m, down) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([vcard(m)], { type: 'text/vcard;charset=utf-8' }));
+    if (down) a.download = m.name + ' ' + m.gi + '기.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+  // 아이폰: 기기마다 되는 방법이 달라 여러 가지를 함께 보여준다
+  function bookSheet(m) {
+    $('bookName').textContent = m.name + ' 연락처 저장';
+    $('bookOpen').onclick = function () { openCard(m, false); };
+    $('bookDown').onclick = function () { openCard(m, true); };
+    $('bookTel').href = 'tel:' + tel(m); $('bookTel').textContent = m.phone;
+    $('bookQr').innerHTML = ''; $('book').hidden = false; $('book').scrollTop = 0;
+    qrLib().then(function () {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      var q = qrcode(0, 'M'); q.addData(vcard(m, true)); q.make();
+      var n = q.getModuleCount(), k = 8, pad = 4, c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = c.height = (n + pad * 2) * k;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#000';
+      for (var r = 0; r < n; r++) for (var s = 0; s < n; s++) if (q.isDark(r, s)) x.fillRect((s + pad) * k, (r + pad) * k, k, k);
+      var i = new Image(); i.alt = m.name + ' 연락처 QR'; i.src = c.toDataURL('image/png');
+      $('bookQr').innerHTML = ''; $('bookQr').appendChild(i);
+    }).catch(function () { $('bookQr').textContent = 'QR 그림을 만들지 못했어요. 인터넷을 확인해 주세요.'; });
+  }
+  var qrWait;
+  function qrLib() {
+    return qrWait || (qrWait = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+      s.onload = ok; s.onerror = function () { qrWait = null; no(); };
+      document.head.appendChild(s);
+    }));
+  }
+  $('bookClose').onclick = function () { $('book').hidden = true; };
+  $('book').onclick = function (e) { if (e.target === this) this.hidden = true; };
   $('q').addEventListener('input', function () { S.q = this.value; if (S.q) S.onlyOrg = false; draw(); });
   $('qx').onclick = function () { S.q = $('q').value = ''; draw(); $('q').focus(); };
   window.addEventListener('resize', function () { // 폴드를 펼치면 큰 사진도 불러온다

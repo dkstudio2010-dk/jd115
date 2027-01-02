@@ -102,6 +102,14 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 #needMail{border:0;background:#fdf0cf;color:#5c4200;min-height:48px;padding:10px 20px;font-size:15px;text-align:left;flex-shrink:0;word-break:keep-all}
 #needMail b{text-decoration:underline}
 #count{padding:14px 20px 6px;font-size:14px;color:var(--mute);flex-shrink:0}
+/* 목록 사진은 고른 색 하나로 찍은 듯이. 진한 색: 어두운 곳이 고른 색, 밝은 곳이 흰색. 연한 색: 밝은 곳이 고른 색, 음영은 그 색을 어둡게. 기본 검정은 흑백 */
+#rows .pic{position:relative;isolation:isolate;background:#fff}
+#rows .pic img{filter:grayscale(1) contrast(1.08)}
+#rows .pic::after{content:"";position:absolute;inset:0;background:var(--g);mix-blend-mode:screen;pointer-events:none}
+.lite #rows .pic>*{opacity:.68}
+.lite #rows .pic img{filter:grayscale(1) brightness(1.22) contrast(1.08)}
+.lite #rows .pic::after{mix-blend-mode:multiply}
+.mono #rows .pic::after{content:none}
 #rows{flex:1;min-height:0;overflow-y:auto;padding:0 20px 24px;-webkit-overflow-scrolling:touch}
 .row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .row>button,.row>.off{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 0}
@@ -495,6 +503,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
   function paint(c) {
     var st = document.documentElement.style, w = contrast(c), lite = w < 4, on = lite ? '#141414' : '#ffffff', t = dark(c);
     S.color = c;
+    document.body.classList.toggle('mono', c === COLORS[1][1] && S.slot < 0);
     document.body.classList.toggle('lite', lite);
     [['g', c], ['on', on], ['t', t], ['soft', mix(c, '#ffffff', lite ? 0.22 : 0.12)], ['rim', mix(c, on, 0.55)], ['pale', w > 7.5 || w < 2 ? mix(c, on, 0.2) : on],
       ['ring', mix(t, '#ffffff', 0.6)], ['hair', w < 1.7 ? 'rgba(0,0,0,.2)' : 'transparent']].forEach(function (x) { st.setProperty('--' + x[0], x[1]); });

@@ -11,7 +11,7 @@
 <meta property="og:title" content="중동115">
 <meta property="og:description" content="회원 명부">
 <title>중동115</title>
-<link rel="manifest" href="manifest1.webmanifest?v=1.71">
+<link rel="manifest" href="manifest1.webmanifest?v=1.72">
 <link rel="icon" type="image/png" href="lion3-192.png">
 <link rel="apple-touch-icon" href="lion3-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
@@ -105,7 +105,14 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 #needMail{border:0;background:#fdf0cf;color:#5c4200;min-height:48px;padding:10px 20px;font-size:15px;text-align:left;flex-shrink:0;word-break:keep-all}
 #needMail b{text-decoration:underline}
 #count{padding:14px 20px 6px;font-size:14px;color:var(--mute);flex-shrink:0}
-.mono #rows .pic img{filter:grayscale(1)}
+/* 목록 사진은 고른 색 하나로 찍은 듯이. 진한 색: 어두운 곳이 고른 색, 밝은 곳이 흰색. 연한 색: 밝은 곳이 고른 색, 음영은 그 색을 어둡게. 기본 검정은 흑백 */
+#rows .pic{position:relative;isolation:isolate;background:#fff}
+#rows .pic img{filter:grayscale(1) contrast(1.08)}
+#rows .pic::after{content:"";position:absolute;inset:0;background:var(--g);mix-blend-mode:screen;pointer-events:none}
+.lite #rows .pic>*{opacity:.68}
+.lite #rows .pic img{filter:grayscale(1) brightness(1.22) contrast(1.08)}
+.lite #rows .pic::after{mix-blend-mode:multiply}
+.mono #rows .pic::after{content:none}
 #rows{flex:1;min-height:0;overflow-y:auto;padding:0 20px 24px;-webkit-overflow-scrolling:touch}
 .row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .row>button,.row>.off{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 0}
@@ -417,7 +424,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:50
 <script src="config.js"></script>
 <script>
 (function () {
-  var VERSION = 'Masters\nEdition 1.71'; // 파일을 바꿀 때마다 올린다
+  var VERSION = 'Masters\nEdition 1.72'; // 파일을 바꿀 때마다 올린다
   document.querySelectorAll('.ver').forEach(function (e) { e.textContent = VERSION; });
   var $ = function (id) { return document.getElementById(id); };
   var S = { token: '', me: null, members: [], org: [], orgRows: [], roles: {}, onlyOrg: false, gi: '', q: '', sel: null, isNew: false, photo: null, photos: {} };
